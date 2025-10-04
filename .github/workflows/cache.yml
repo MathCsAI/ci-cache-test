@@ -15,7 +15,7 @@ jobs:
 
       # 🧱 Cache step
       - name: Cache dependencies
-        id: prime-cache-41c5b6c
+        id: cache-step
         uses: actions/cache@v4
         with:
           path: |
@@ -25,9 +25,8 @@ jobs:
 
       # 🪄 Step to echo hit/miss status
       - name: prime-cache-41c5b6c
-        run: echo "Cache result: ${{ steps.prime-cache-41c5b6c.outputs.cache-hit }}"
+        run: echo "Cache result:${{ steps.cache-step.outputs.cache-hit }}"
 
       # (Optional) Install dependencies so something exists to cache
       - name: Install dependencies
-        run: |
-          npm install
+        run: npm install
