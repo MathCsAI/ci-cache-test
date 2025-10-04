@@ -1,0 +1,33 @@
+name: CI Cache Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 🧱 Cache step
+      - name: Cache dependencies
+        id: prime-cache-41c5b6c
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            node_modules
+          key: cache-41c5b6c
+
+      # 🪄 Step to echo hit/miss status
+      - name: prime-cache-41c5b6c
+        run: echo "Cache result: ${{ steps.prime-cache-41c5b6c.outputs.cache-hit }}"
+
+      # (Optional) Install dependencies so something exists to cache
+      - name: Install dependencies
+        run: |
+          npm install
