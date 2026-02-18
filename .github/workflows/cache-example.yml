@@ -1,0 +1,25 @@
+name: CI Cache Example
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  cache-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: prime-cache-41c5b6c
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/demo-deps
+          key: cache-41c5b6c
+
+      - name: Echo cache result
+        run: |
+          echo "Cache hit: ${{ steps.cache-step.outputs.cache-hit }}"
